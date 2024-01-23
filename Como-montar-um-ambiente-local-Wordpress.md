@@ -3,8 +3,6 @@
 ## 1: Instalar Xampp
 
 Com o Xampp você vai criar um ambiente na sua máquina com todos os requisitos necessários para rodar projetos em php.
-<img width="662" alt="Captura_de_Tela_2022-06-30_as_09 06 43" src="https://github.com/sabrinabm94/wordpress/assets/17547039/97453b92-f833-47cd-bf57-f90b3317da37">
-
 
 ### [Download](https://www.apachefriends.org/pt_br/index.html)
 
@@ -12,7 +10,7 @@ Com o Xampp você vai criar um ambiente na sua máquina com todos os requisitos 
 
 Após a instalação inicialize o Xampp conforme indicado na imagem.
 
-![Captura_de_Tela_2022-06-30_as_09.06.43.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/347f9e9a-57be-4267-9288-49c6436447fb/Captura_de_Tela_2022-06-30_as_09.06.43.png)
+<img width="662" alt="Captura_de_Tela_2022-06-30_as_09 06 43" src="https://github.com/sabrinabm94/wordpress/assets/17547039/97453b92-f833-47cd-bf57-f90b3317da37">
 
 ## 3: Instalar o MySQL Workbench
 
@@ -36,9 +34,9 @@ Porta: 3306
 Senha: em branco
 ```
 
-![Captura_de_Tela_2022-06-30_as_09.10.51.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e193807d-2b44-4b23-8eca-c2d6dc1d37b2/Captura_de_Tela_2022-06-30_as_09.10.51.png)
+![mysql db](https://github.com/sabrinabm94/wordpress/assets/17547039/53b2aa3c-cefa-4d60-93c1-b81471131a09)
 
-![Captura de Tela 2022-08-16 às 10.54.14.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/4df37cc6-cb2c-4cf1-8891-3bd5f965f311/Captura_de_Tela_2022-08-16_as_10.54.14.png)
+<img width="1087" alt="Captura de Tela 2022-08-16 às 10 54 14" src="https://github.com/sabrinabm94/wordpress/assets/17547039/5edb7458-3e86-4978-be41-373d4b2e23e8">
 
 ## 5: Importe o banco de dados de teste
 
