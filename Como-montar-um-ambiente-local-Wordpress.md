@@ -41,18 +41,29 @@ Senha: em branco
 ## 5: Importe o banco de dados de teste
 
 Faça a importação do banco de dados de teste conforme a seguir.
+![Captura_de_Tela_2022-06-30_as_09 49 05](https://github.com/sabrinabm94/wordpress/assets/17547039/59457a4f-dec2-419f-8763-bf5133d2d40a)
 
-[[novo_blog_09_08_2022.sql](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/53c66488-0ea1-4522-bf1c-130321dcddd2/novo_blog_09_08_2022.sql)](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/53c66488-0ea1-4522-bf1c-130321dcddd2/novo_blog_09_08_2022.sql)
+![Captura_de_Tela_2022-06-30_as_09 49 25](https://github.com/sabrinabm94/wordpress/assets/17547039/5bcab86b-ea79-43b1-b84e-b78e160d2820)
 
-![Captura_de_Tela_2022-06-30_as_09.49.05.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/06d1982b-7c19-4576-a56b-34c8b0d7912d/Captura_de_Tela_2022-06-30_as_09.49.05.png)
 
-![Captura_de_Tela_2022-06-30_as_09.49.25.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/4082163c-d509-4c18-86cc-89b52eebedf6/Captura_de_Tela_2022-06-30_as_09.49.25.png)
-
-![Captura_de_Tela_2022-06-30_as_09.49.36.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/76c87815-4ba7-48c0-8686-1a4209bd86cd/Captura_de_Tela_2022-06-30_as_09.49.36.png)
+![Captura_de_Tela_2022-06-30_as_09 49 36](https://github.com/sabrinabm94/wordpress/assets/17547039/566e862d-bae8-4fec-a51f-1e6beb0bf520)
 
 ## 5.1 troca de urls
+Rode o script abaixo substituindo o `database` pelo nome do seu banco, e `https://oldurl.com.br` pela url antiga e `https://newurl.com.br` pela url nova.
 
-[[replace_wp_urls_db.sql](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e5cd6ef7-05f5-45cc-8c8f-6bd2ba4503a2/replace_wp_urls_db.sql)](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e5cd6ef7-05f5-45cc-8c8f-6bd2ba4503a2/replace_wp_urls_db.sql)
+```sql
+USE database;
+SET SQL_SAFE_UPDATES = 0;
+UPDATE wp_options SET option_value = replace(option_value, 'https://oldurl.com.br', 'https://newurl.com.br') 
+WHERE option_name = 'home' OR option_name = 'siteurl';
+
+UPDATE wp_posts SET guid = replace(guid, 'https://oldurl.com.br', 'https://newurl.com.br'); 
+UPDATE wp_posts SET post_content = replace(post_content, 'https://oldurl.com.br', 'https://newurl.com.br'); 
+UPDATE wp_postmeta SET meta_value = replace(meta_value,'https://oldurl.com.br', 'https://newurl.com.br');
+UPDATE wp_options SET option_value = replace(option_value,'https://oldurl.com.br', 'https://newurl.com.br');
+
+```
+
 
 ## 6: Baixe o Wordpress na sua máquina
 
@@ -111,19 +122,6 @@ http://localhost/projeto/wp-admin
 http://localhost/projeto/acesso
 
 
-## 11: Baixe os plugins
+## 11: Instalação de oplugins
 
-Lista de plugins necessários para o funcionamento do projeto.
-
-Estes podem ser instalados via painel admin do Wordpress ou baixados manualmente e adicionados na pasta `.../xampp/htdocs/projeto/wp-content/plugins/`
-
-- **[[Advanced Custom Fields](https://br.wordpress.org/plugins/advanced-custom-fields/)](https://br.wordpress.org/plugins/advanced-custom-fields/)**
-- **[[Google Tag Manager for Wordpress](https://br.wordpress.org/plugins/duracelltomi-google-tag-manager/)](https://br.wordpress.org/plugins/duracelltomi-google-tag-manager/)**
-- **[[Loco Translate](https://br.wordpress.org/plugins/loco-translate/)](https://br.wordpress.org/plugins/loco-translate/)**
-- **[[Menu Image](https://br.wordpress.org/plugins/menu-image/)](https://br.wordpress.org/plugins/menu-image/)**
-- **[[Ninja Forms](https://br.wordpress.org/plugins/ninja-forms/)](https://br.wordpress.org/plugins/ninja-forms/)**
-- **[[Ultimate Social Media PLUS](https://br.wordpress.org/plugins/ultimate-social-media-plus/)](https://br.wordpress.org/plugins/ultimate-social-media-plus/)**
-- **[[Web Stories](https://br.wordpress.org/plugins/web-stories/)](https://br.wordpress.org/plugins/web-stories/)**
-- **[[Wp Ultimate Review](https://br.wordpress.org/plugins/wp-ultimate-review/)](https://br.wordpress.org/plugins/wp-ultimate-review/)**
-- **[[Yoast SEO](https://br.wordpress.org/plugins/wordpress-seo/)](https://br.wordpress.org/plugins/wordpress-seo/)**
-- [[All in one wp security](https://wordpress.org/plugins/all-in-one-wp-security-and-firewall/)](https://wordpress.org/plugins/all-in-one-wp-security-and-firewall/)
+Verifique os plugins essenciais para seu projeto e os instale via painel admin do Wordpress ou baixe manualmente seus artigos e os adicione na pasta `.../xampp/htdocs/projeto/wp-content/plugins/`
