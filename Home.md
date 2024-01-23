@@ -1,1 +1,1 @@
-Documentações do Worpress,
+Documentações do Worpress.
