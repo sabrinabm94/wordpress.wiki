@@ -8,4 +8,4 @@
 
 ## Proprietário/grupo
 
-Ficar atento ao usuário usado para acessar ao ftp se é o mesmo do site
+Ficar atento se o usuário usado para acessar ao ftp é o mesmo ou do mesmo grupo que o do painel administrativo do wordpress, se não for, os arquivos do grupos diferentes não serão compartilhados ocorrendo dando erro grave de acesso aos mesmos.
