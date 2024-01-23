@@ -3,6 +3,8 @@
 ## 1: Instalar Xampp
 
 Com o Xampp você vai criar um ambiente na sua máquina com todos os requisitos necessários para rodar projetos em php.
+<img width="662" alt="Captura_de_Tela_2022-06-30_as_09 06 43" src="https://github.com/sabrinabm94/wordpress/assets/17547039/97453b92-f833-47cd-bf57-f90b3317da37">
+
 
 ### [Download](https://www.apachefriends.org/pt_br/index.html)
 
