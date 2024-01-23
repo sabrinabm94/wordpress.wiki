@@ -93,7 +93,7 @@ define( 'DB_HOST', '127.0.0.1' );
 
 ## 8: Configure o tema
 
-- Faça o clone do [[repositório](https://github.com/getninjas/getninjas-blog-2)](https://github.com/getninjas/getninjas-blog-2)
+- Faça o clone do repositório do seu projeto
 - Adicione o tema em `.../xampp/htdocs/projeto/wp-content/themes/`
 - Adicione a pasta languages em `.../xampp/htdocs/projeto/wp-content/`
 
@@ -104,20 +104,12 @@ Deverá ser aberto a home do blog, carregando todos os textos e imagens.
 http://localhost/projeto/
 
 ## 10: Teste o painel de admin
+Acesse o painel administrativo com os acessos do seu projeto.
 
 http://localhost/projeto/wp-admin
 
 http://localhost/projeto/acesso
 
-### Acesso padrão
-
-```jsx
-Usuário: editor / autor
-Senha: 1234
-
-Usuário: sabrina.moreira@getninjas.com.br
-Senha: #h)msQ1hvpaxHLOnDOk72KK6
-```
 
 ## 11: Baixe os plugins
 
