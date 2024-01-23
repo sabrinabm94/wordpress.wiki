@@ -2,7 +2,7 @@
 
 ## 1: Instalar Xampp
 
-Com o Xampp você vai criar um ambiente na sua máquina com todos os requisitos necessários para rodar projetos em php.
+Com o Xampp você vai criar um ambiente na sua máquina com todos os requisitos necessários para simular um servidor PHP para rodar seus projetos Wordpress.
 
 ### [Download](https://www.apachefriends.org/pt_br/index.html)
 
@@ -16,13 +16,13 @@ Após a instalação inicialize o Xampp conforme indicado na imagem.
 
 Os projetos em Wordpress geralmente usam o MySQL, portanto o ideal é ter uma interface para facilitar a manipulação do banco.
 
-Uma alternativa ao Workbench pode ser o Navcat, entanto este não é uma ferramenta gratuita.
+Uma alternativa ao Workbench pode ser o [Navcat](https://www.navicat.com/en) (não gratuíto) ou [DBeaver](https://dbeaver.com/) (Gratuíto).
 
 ### [Download](https://www.mysql.com/products/workbench/)
 
-## 4: Configurar banco local no Workbench
+## 4: Configurar um banco de dados local
 
-Caso seja mantido as configurações padrões do Wordpress, a configuração do banco local seguirá a seguinte:
+Caso seja mantido as configurações padrões do seu banco local, seus dados de acesso será o abaixo:
 
 ```jsx
 User: root
@@ -38,29 +38,33 @@ Senha: em branco
 
 <img width="1087" alt="Captura de Tela 2022-08-16 às 10 54 14" src="https://github.com/sabrinabm94/wordpress/assets/17547039/5edb7458-3e86-4978-be41-373d4b2e23e8">
 
-## 5: Importe o banco de dados de teste
+Após conectar, crie um banco para seu projeto.
 
-Faça a importação do banco de dados de teste conforme a seguir.
+## 5: Importe o banco de dados de teste do projeto
+Caso seu projeto tenha um banco de dados para testes no seu repositório, siga os passos abaixo para o importar no seu ambiente local.
+
 ![Captura_de_Tela_2022-06-30_as_09 49 05](https://github.com/sabrinabm94/wordpress/assets/17547039/59457a4f-dec2-419f-8763-bf5133d2d40a)
 
 ![Captura_de_Tela_2022-06-30_as_09 49 25](https://github.com/sabrinabm94/wordpress/assets/17547039/5bcab86b-ea79-43b1-b84e-b78e160d2820)
 
-
 ![Captura_de_Tela_2022-06-30_as_09 49 36](https://github.com/sabrinabm94/wordpress/assets/17547039/566e862d-bae8-4fec-a51f-1e6beb0bf520)
 
 ## 5.1 troca de urls
-Rode o script abaixo substituindo o `database` pelo nome do seu banco, e `https://oldurl.com.br` pela url antiga e `https://newurl.com.br` pela url nova.
+De modo geral, os bancos de dados precisam ter as urls ajustadas para apontar corretamente o projeto para sua url local.
+A url do xampp geralmente é `http://localhost/` mais o nome do seu projeto.
+
+Conecte no seu banco de dados criado acima e rode o script abaixo, substituindo o `database` pelo nome do seu banco, e `https://oldurl.com.br` pela url antiga e `http://localhost/projeto/` pela url nova.
 
 ```sql
 USE database;
 SET SQL_SAFE_UPDATES = 0;
-UPDATE wp_options SET option_value = replace(option_value, 'https://oldurl.com.br', 'https://newurl.com.br') 
+UPDATE wp_options SET option_value = replace(option_value, 'https://oldurl.com.br', 'http://localhost/projeto/') 
 WHERE option_name = 'home' OR option_name = 'siteurl';
 
-UPDATE wp_posts SET guid = replace(guid, 'https://oldurl.com.br', 'https://newurl.com.br'); 
-UPDATE wp_posts SET post_content = replace(post_content, 'https://oldurl.com.br', 'https://newurl.com.br'); 
-UPDATE wp_postmeta SET meta_value = replace(meta_value,'https://oldurl.com.br', 'https://newurl.com.br');
-UPDATE wp_options SET option_value = replace(option_value,'https://oldurl.com.br', 'https://newurl.com.br');
+UPDATE wp_posts SET guid = replace(guid, 'https://oldurl.com.br', 'http://localhost/projeto/'); 
+UPDATE wp_posts SET post_content = replace(post_content, 'https://oldurl.com.br', 'http://localhost/projeto/'); 
+UPDATE wp_postmeta SET meta_value = replace(meta_value,'https://oldurl.com.br', 'http://localhost/projeto/');
+UPDATE wp_options SET option_value = replace(option_value,'https://oldurl.com.br', 'http://localhost/projeto/');
 
 ```
 
@@ -75,7 +79,7 @@ Acesse o site do [Wordpress.org](http://wordpress.org/) e faça o [Download](htt
 
 - Descompacte o Wordpress
 - Renomear a pasta do Wordpress para projeto
-- Adicione o conteúdo dentro do diretório htdocs do Xampp:
+- Adicione essa pasta dentro do diretório htdocs do Xampp:
 
 Linux: `/opt/lampp/htdocs`
 
